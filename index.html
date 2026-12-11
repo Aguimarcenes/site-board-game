@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jojocas · aluguel de jogos de tabuleiro</title>
-<meta name="description" content="Jojocas · aluguel de jogos de tabuleiro em São João del-Rei e região a partir de R$ 15. Retirada na Vila Belizário ou na Colônia, com entrega e busca.">
+<title>Aluguel de Board Games em São João del-Rei · Jojocas</title>
+<meta name="description" content="Aluguel de board games e jogos de tabuleiro em São João del-Rei, Tiradentes e região. Diárias a partir de R$ 10, com retirada ou entrega. Peça pelo WhatsApp.">
 <link rel="canonical" href="https://jojocas.com.br/">
 <meta name="google-site-verification" content="H1ICQM565NrBPw9vL_Q3B8Srb-I6F_mndgw5galtpyM" />
 <!-- Meta Pixel Code -->
@@ -163,6 +163,9 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
     font-size:clamp(28px,7vw,46px);color:var(--mostarda);line-height:1}
   .marca-capa .sub{font-family:var(--sans);font-size:15px;color:var(--sobre-verde);
     opacity:.8;margin-top:22px;max-width:340px;margin-left:auto;margin-right:auto;line-height:1.6}
+  /* o H1 da capa tem o mesmo visual da linha de apoio (o nome Jojocas segue como logo) */
+  .marca-capa h1.sub{font-weight:600;letter-spacing:normal;opacity:.9}
+  .marca-capa .sub-2{margin-top:2px}
   .entrar{margin-top:34px;display:inline-flex;align-items:center;gap:9px;
     background:var(--mostarda);color:var(--sobre-mostarda);font-family:var(--sans);
     font-weight:700;font-size:15px;padding:15px 30px;border-radius:8px;
@@ -311,13 +314,16 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
     padding:12px 15px;font-size:15px;line-height:1.4;color:var(--verde);font-weight:500}
   .expansao .ic{font-size:18px;flex:none;color:var(--verde)}
   .expansao b{font-weight:800}
-  /* combo nos jogos de R$ 15 sem expansão */
+  /* combo nos jogos de R$ 10 sem expansão */
   .promo{background:rgba(217,164,65,.14);border:1px solid var(--mostarda);border-radius:8px;
     padding:13px 15px;margin-bottom:14px}
   .promo .promo-tit{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--mostarda-2);margin-bottom:7px}
   .promo p{font-size:14px;color:var(--tinta);line-height:1.55;margin:0 0 4px}
   .promo p:last-child{margin:0}
+  /* oferta de 3 dias, em verde pra não se confundir com o combo */
+  .promo.estende{background:var(--okbg);border-color:rgba(31,61,43,.35)}
+  .promo.estende .promo-tit{color:var(--verde)}
   .promo b{font-weight:800;color:var(--verde)}
   .valor{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
   /* Mostarda sobre creme dá 1,96:1 e a escura 2,87:1 — as duas reprovam.
@@ -392,7 +398,8 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
   .caixinha p{font-size:13px;color:var(--tinta-2);line-height:1.6}
 
   /* ---------- EVENTOS ---------- */
-  .pacotes{display:flex;flex-direction:column;gap:11px;margin:22px 0 30px}
+  .h2-pacotes{font-size:17px;margin-top:24px;color:var(--tinta)}
+  .pacotes{display:flex;flex-direction:column;gap:11px;margin:12px 0 30px}
   @media(min-width:700px){.pacotes{flex-direction:row}}
   .pacote{flex:1;background:var(--branco);border:1px solid var(--line2);border-radius:8px;padding:17px}
   .pacote h4{font-size:16px;color:var(--tinta);margin-bottom:5px;font-weight:600}
@@ -473,7 +480,8 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
         <div class="nome">Jojocas</div>
         <hr class="filete">
         <div class="tagline">jogos</div>
-        <p class="sub">Aluguel de jogos de tabuleiro. Escolha e jogue.</p>
+        <h1 class="sub">Aluguel de board games em São João del-Rei</h1>
+        <p class="sub sub-2">Escolha e jogue.</p>
         <button class="entrar" id="bt-entrar">Ver os jogos</button>
         <div>
           <button class="entrar-zap" data-zap="Oi! Vim pelo site da Jojocas e quero alugar um jogo :)">
@@ -494,7 +502,7 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
         <input type="date" id="in-data" aria-label="Escolha a data">
       </div>
       <div class="fichas filtro-cat" id="filtro-cat"></div>
-      <p class="legenda-cat">Peão R$ 15 · Torre R$ 25 · Dama R$ 35 · Rei jogos especiais · <b>+</b> acompanha expansão</p>
+      <p class="legenda-cat">Peão R$ 10 · Torre R$ 20 · Dama R$ 30 · Rei jogos especiais · <b>+</b> acompanha expansão</p>
       <p class="contagem" id="contagem"></p>
       <div id="estante"></div>
       <div class="legenda" id="legenda"></div>
@@ -527,11 +535,12 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
   <section class="tela" id="t-eventos">
     <div class="wrap">
       <p class="kicker">LEVO A MESA ATÉ VOCÊ</p>
-      <h2 style="margin-top:14px">Noite de jogos na sua casa</h2>
+      <h2 style="margin-top:14px">Noite de board games na sua casa</h2>
       <p class="lede" style="margin-top:10px;max-width:560px">
         Chego com o acervo, monto a mesa, ensino as regras e fico até o fim. Você só chama a galera.
         Atendo São João del-Rei e região.
       </p>
+      <h2 class="h2-pacotes">Board games para república, aniversário e pousada em Tiradentes</h2>
       <div class="pacotes">
         <div class="pacote"><h4>República</h4><p>Até 12 pessoas · 4 horas</p></div>
         <div class="pacote"><h4>Aniversário</h4><p>Jogos escolhidos pelo perfil da turma</p></div>
@@ -639,116 +648,116 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
    ============================================================ */
 const JOGOS = [
   {
-    id:"saboteur", nome:"Saboteur", faixa:"Faixa leve", preco:15,
+    id:"saboteur", nome:"Saboteur", faixa:"Faixa leve", preco:10,
     min:3, max:12, tempo:"30 min", banda:"curto", serve:["trio","turma"],
     c1:"#a5762f", c2:"#5a3f14", livre:true, expansao:"Saboteur 2",
     fala:"Anões cavando um túnel atrás de ouro, e alguns deles querendo sabotar tudo. Ninguém sabe quem. É o melhor que eu tenho pra república cheia. Com a expansão, aguenta 12 na mesa e ninguém fica de fora."
   },
   {
-    id:"coup", nome:"Coup", faixa:"Faixa leve", preco:15,
+    id:"coup", nome:"Coup", faixa:"Faixa leve", preco:10,
     min:2, max:6, tempo:"15 min", banda:"curto", serve:["trio","turma"],
     c1:"#b5342e", c2:"#5a1210", livre:true, expansao:"Bufão e Burocrata",
     fala:"Quinze minutos, todo mundo mentindo. Você blefa sobre qual personagem tem na mão até derrubar os outros. Ótimo pra abrir a noite ou pra encher buraco entre dois jogos grandes."
   },
   {
-    id:"decisoes", nome:"Decisões de Merda", faixa:"Faixa leve", preco:15,
+    id:"decisoes", nome:"Decisões de Merda", faixa:"Faixa leve", preco:10,
     min:3, max:10, tempo:"20 min", banda:"curto", serve:["turma"],
     c1:"#d4442e", c2:"#6b1a08", livre:true, expansao:null,
     fala:"Duas opções, as duas horríveis, e você tem que escolher e ainda defender a sua. É jogo de rir alto, não de pensar. Não leve pro almoço de família."
   },
   {
-    id:"tgcqp", nome:"Taco Gato Cabra Queijo Pizza", faixa:"Faixa leve", preco:15,
+    id:"tgcqp", nome:"Taco Gato Cabra Queijo Pizza", faixa:"Faixa leve", preco:10,
     min:2, max:8, tempo:"15 min", banda:"curto", serve:["trio","turma"],
     c1:"#e0662e", c2:"#5e1e08", livre:true, expansao:null,
     fala:"Todo mundo vira carta falando 'taco, gato, cabra, queijo, pizza' em ciclo, e quando a carta bate com a palavra, é tapa na mesa, e o último a pôr a mão junta o monte. Pura bagunça e gargalhada, ensina em trinta segundos."
   },
   {
-    id:"resistance", nome:"The Resistance", faixa:"Faixa leve", preco:15,
+    id:"resistance", nome:"The Resistance", faixa:"Faixa leve", preco:10,
     min:5, max:10, tempo:"30 min", banda:"curto", serve:["turma"],
     c1:"#b5342e", c2:"#3a0d0a", livre:true, expansao:null,
     fala:"Uns são da resistência, outros são espiões infiltrados, e ninguém mostra a carta. A cada missão a mesa discute em quem confiar. Não tem eliminação, todo mundo joga até o fim discutindo e mentindo. Melhor com a mesa cheia."
   },
   {
-    id:"catan", nome:"Catan", faixa:"Faixa média", preco:25,
+    id:"catan", nome:"Catan", faixa:"Faixa média", preco:20,
     min:3, max:4, tempo:"75 min", banda:"medio", serve:["trio"],
     c1:"#d8a33c", c2:"#5a3b10", livre:true, expansao:null,
     fala:"O clássico que apresentou meia geração ao hobby. Você colhe recursos, ergue estradas e cidades e troca com os vizinhos, que precisam de você tanto quanto atrapalham. É o jogo que quem nunca jogou pede pelo nome."
   },
   {
-    id:"dixit", nome:"Dixit", faixa:"Faixa média", preco:25,
+    id:"dixit", nome:"Dixit", faixa:"Faixa média", preco:20,
     min:3, max:6, tempo:"30 min", banda:"curto", serve:["trio","turma"],
     c1:"#6b5bb5", c2:"#2a2050", livre:true, expansao:null,
     fala:"Você descreve uma carta ilustrada com uma frase e torce pra que alguns acertem, mas não todos. Não tem regra pra decorar, não tem conta. Funciona até com quem jura que não gosta de jogo."
   },
   {
-    id:"quartz", nome:"Quartz", faixa:"Faixa média", preco:25,
+    id:"quartz", nome:"Quartz", faixa:"Faixa média", preco:20,
     min:2, max:5, tempo:"30 min", banda:"curto", serve:["trio","turma"],
     c1:"#7b4fa8", c2:"#2c1842", livre:true, expansao:null,
     fala:"Todo mundo desce na mesma mina atrás de cristais. A cada rodada você decide se cava mais fundo ou sai com o que já juntou. E quem estica demais volta de mão vazia. Rápido, tenso e ensina em dois minutos."
   },
   {
-    id:"azul", nome:"Azul", faixa:"Faixa média", preco:25,
+    id:"azul", nome:"Azul", faixa:"Faixa média", preco:20,
     min:2, max:4, tempo:"40 min", banda:"medio", serve:["dupla","trio"],
     c1:"#1f88ad", c2:"#0c4560", livre:true, expansao:null,
     fala:"Bonito de doer e mais cruel do que parece. Você pega azulejos pra montar sua parede, e o que sobra vira ponto negativo. Aprende em cinco minutos e dá vontade de jogar de novo na hora."
   },
   {
-    id:"duel", nome:"7 Wonders Duel", faixa:"Faixa média", preco:25,
+    id:"duel", nome:"7 Wonders Duel", faixa:"Faixa média", preco:20,
     min:2, max:2, tempo:"30 min", banda:"curto", serve:["dupla"],
     c1:"#b58a3a", c2:"#4a3010", livre:true, expansao:"Pantheon",
     fala:"Feito só pra dois, e é o melhor jogo pra dois que eu conheço. Trinta minutos e decisão difícil em toda jogada. Se você joga sempre com a mesma pessoa, leva esse."
   },
   {
-    id:"ticket", nome:"Ticket to Ride: Europa", faixa:"Faixa premium", preco:35,
+    id:"ticket", nome:"Ticket to Ride: Europa", faixa:"Faixa premium", preco:30,
     min:2, max:5, tempo:"60 min", banda:"medio", serve:["dupla","trio","turma"],
     c1:"#c05a2a", c2:"#5a2510", livre:true, expansao:null,
     fala:"Você monta linhas de trem pela Europa tentando ligar cidades antes que alguém tome seu caminho. Aprende em dez minutos e serve pra qualquer mesa. Se tem alguém de primeira viagem no grupo, começa por esse."
   },
   {
-    id:"wingspan", nome:"Wingspan", faixa:"Faixa premium", preco:35,
+    id:"wingspan", nome:"Wingspan", faixa:"Faixa premium", preco:30,
     min:1, max:5, tempo:"60 min", banda:"medio", serve:["dupla","trio","turma"],
     c1:"#3f9463", c2:"#1a4029", livre:true, expansao:null,
     fala:"Você atrai aves pros seus habitats e cada uma liga numa corrente de efeitos. Calmo, bonito e viciante. É o que eu mais indico pra quem quer sair dos jogos de festa."
   },
   {
-    id:"oak", nome:"Oak", faixa:"Faixa premium", preco:35,
+    id:"oak", nome:"Oak", faixa:"Faixa premium", preco:30,
     min:1, max:4, tempo:"75 min", banda:"medio", serve:["dupla","trio"],
     c1:"#6b8f4a", c2:"#22321c", livre:true, expansao:null,
     fala:"Druidas cuidando de um carvalho ancestral, colhendo ervas e conduzindo rituais. Cada ação que você faz libera a do próximo, então tem que pensar na ordem, não só na jogada. Médio-pesado e muito bonito de ver na mesa."
   },
   {
-    id:"terranova", nome:"Terra Nova", faixa:"Faixa premium", preco:35,
+    id:"terranova", nome:"Terra Nova", faixa:"Faixa premium", preco:30,
     min:2, max:4, tempo:"80 min", banda:"longo", serve:["dupla","trio"],
     c1:"#5a8f4a", c2:"#1f3d1c", livre:true, expansao:null,
     fala:"Cada povo transforma o terreno do seu jeito e briga por espaço no mapa. Estratégia média, sem sorte nenhuma. Pra quem já jogou uns dois ou três e quer subir de nível."
   },
   {
-    id:"orla", nome:"Star Wars: Orla Exterior", faixa:"Faixa premium", preco:35,
+    id:"orla", nome:"Star Wars: Orla Exterior", faixa:"Faixa premium", preco:30,
     min:1, max:4, tempo:"150 min", banda:"longo", serve:["dupla","trio"],
     c1:"#59606e", c2:"#161a24", livre:true, expansao:null,
     fala:"Você é um contrabandista na borda da galáxia pegando serviço, fugindo do Império e melhorando a nave. Longo e temático. É aquele jogo de sábado à tarde que vira história pra contar depois."
   },
   {
-    id:"marte", nome:"Terraforming Mars", faixa:"Faixa premium", preco:35,
+    id:"marte", nome:"Terraforming Mars", faixa:"Faixa premium", preco:30,
     min:1, max:5, tempo:"120 min", banda:"longo", serve:["dupla","trio","turma"],
     c1:"#c2452b", c2:"#5e1608", livre:true, expansao:null,
     fala:"Corporações brigando pra deixar Marte habitável. É o mais pesado que eu tenho: duas horas, muita carta e muita conta. Se o grupo curte estratégia de verdade, é esse."
   },
-  { id:"dune", nome:"Dune: Imperium", faixa:"Faixa premium", preco:35, min:1, max:4, tempo:"120 min", banda:"longo", serve:["trio","turma"], c1:"#c98a3c", c2:"#5a3410", expansao:null, fala:"Colocação de trabalhadores e cartas no universo de Duna. Peso médio-alto e muita tensão." },
-  { id:"marvel", nome:"Marvel United", faixa:"Faixa média", preco:25, min:1, max:4, tempo:"90 min", banda:"medio", serve:["trio","turma"], c1:"#c2352e", c2:"#4a0f0c", expansao:null, fala:"Cooperativo dos heróis da Marvel contra um vilão. Leve, rápido e bonito na mesa." },
-  { id:"everdell", nome:"Everdell", faixa:"Faixa premium", preco:35, min:1, max:4, tempo:"80 min", banda:"medio", serve:["dupla","trio"], c1:"#4a8a5a", c2:"#1e3a24", expansao:null, fala:"Bichinhos construindo uma cidade na floresta. Um dos jogos mais bonitos que existem." },
-  { id:"munchkin", nome:"Munchkin", faixa:"Faixa leve", preco:15, min:3, max:6, tempo:"90 min", banda:"medio", serve:["trio","turma"], c1:"#7a4a9a", c2:"#2e1740", expansao:null, fala:"Zoeira, cartas e traição numa masmorra de humor. Party clássico pra rir alto." },
-  { id:"sagrada", nome:"Sagrada", faixa:"Faixa média", preco:25, min:1, max:4, tempo:"40 min", banda:"medio", serve:["dupla","trio"], c1:"#6a5ac2", c2:"#241d52", expansao:null, fala:"Monte um vitral com dados coloridos. Bonito de doer e mais cerebral do que parece." },
-  { id:"harmonies", nome:"Harmonies", faixa:"Faixa média", preco:25, min:1, max:4, tempo:"30 min", banda:"curto", serve:["dupla","trio"], c1:"#4aa0a0", c2:"#1c4444", expansao:null, fala:"Componha habitats com peças coloridas. Calmo, elegante e premiado." },
-  { id:"tortuga", nome:"Tortuga 2199", faixa:"Faixa premium", preco:35, min:2, max:4, tempo:"90 min", banda:"medio", serve:["trio"], c1:"#2a8a9a", c2:"#10323a", expansao:null, fala:"Piratas espaciais roubando cargas uns dos outros. Temático e cheio de blefe." },
-  { id:"cores", nome:"Cores com Dicas", faixa:"Faixa leve", preco:15, min:3, max:10, tempo:"30 min", banda:"curto", serve:["turma"], c1:"#d98a3c", c2:"#5a3410", expansao:null, fala:"Party de adivinhar cores por dicas. Rende demais com a mesa cheia." },
-  { id:"mistureba", nome:"Mistureba Mágica", faixa:"Faixa leve", preco:15, min:2, max:4, tempo:"20 min", banda:"curto", serve:["trio"], c1:"#b04a9a", c2:"#40163a", expansao:null, fala:"Misture poções e teste a memória. Rápido e colorido, ótimo pra criançada." },
-  { id:"exploding", nome:"Exploding Kittens", faixa:"Faixa leve", preco:15, min:2, max:5, tempo:"20 min", banda:"curto", serve:["trio","turma"], c1:"#d8452e", c2:"#5e1608", expansao:null, fala:"Não puxe o gatinho que explode. Card game rápido, maldoso e viciante." },
-  { id:"explodingparty", nome:"Exploding Kittens: Para a Galera", faixa:"Faixa leve", preco:15, min:2, max:10, tempo:"20 min", banda:"curto", serve:["turma"], c1:"#e0662e", c2:"#5e1e08", expansao:null, fala:"A versão do Exploding Kittens para até 10 pessoas na mesa." },
-  { id:"alcatraz", nome:"Alcatraz", faixa:"Faixa leve", preco:15, min:2, max:5, tempo:"30 min", banda:"curto", serve:["trio","turma"], c1:"#3a6a9a", c2:"#14283a", expansao:null, fala:"Gatos presidiários tramando a fuga. Party nacional, divertido e traiçoeiro." },
-  { id:"segue", nome:"Segue o Fluxo", faixa:"Faixa leve", preco:15, min:4, max:8, tempo:"30 min", banda:"curto", serve:["turma"], c1:"#2a9db5", c2:"#0e3a45", expansao:null, fala:"Party de completar as frases sem travar. Melhor com a turma grande. É pra maiores." },
-  { id:"nao", nome:"Não Pode", faixa:"Faixa leve", preco:15, min:3, max:8, tempo:"20 min", banda:"curto", serve:["turma"], c1:"#c2352e", c2:"#4a0f0c", expansao:null, fala:"Jogo de festa em que quase tudo é proibido e alguém sempre escorrega. Rende risada." },
-  { id:"open", nome:"Open Cases", faixa:"Faixa leve", preco:15, min:2, max:6, tempo:"20 min", banda:"curto", serve:["trio","turma"], c1:"#6f8796", c2:"#25323b", expansao:null, fala:"Card game de investigação: descubra o culpado, a arma e o motivo antes dos outros. Rápido e cheio de rasteira." }
+  { id:"dune", nome:"Dune: Imperium", faixa:"Faixa premium", preco:30, min:1, max:4, tempo:"120 min", banda:"longo", serve:["trio","turma"], c1:"#c98a3c", c2:"#5a3410", expansao:null, fala:"Colocação de trabalhadores e cartas no universo de Duna. Peso médio-alto e muita tensão." },
+  { id:"marvel", nome:"Marvel United", faixa:"Faixa média", preco:20, min:1, max:4, tempo:"90 min", banda:"medio", serve:["trio","turma"], c1:"#c2352e", c2:"#4a0f0c", expansao:null, fala:"Cooperativo dos heróis da Marvel contra um vilão. Leve, rápido e bonito na mesa." },
+  { id:"everdell", nome:"Everdell", faixa:"Faixa premium", preco:30, min:1, max:4, tempo:"80 min", banda:"medio", serve:["dupla","trio"], c1:"#4a8a5a", c2:"#1e3a24", expansao:null, fala:"Bichinhos construindo uma cidade na floresta. Um dos jogos mais bonitos que existem." },
+  { id:"munchkin", nome:"Munchkin", faixa:"Faixa leve", preco:10, min:3, max:6, tempo:"90 min", banda:"medio", serve:["trio","turma"], c1:"#7a4a9a", c2:"#2e1740", expansao:null, fala:"Zoeira, cartas e traição numa masmorra de humor. Party clássico pra rir alto." },
+  { id:"sagrada", nome:"Sagrada", faixa:"Faixa média", preco:20, min:1, max:4, tempo:"40 min", banda:"medio", serve:["dupla","trio"], c1:"#6a5ac2", c2:"#241d52", expansao:null, fala:"Monte um vitral com dados coloridos. Bonito de doer e mais cerebral do que parece." },
+  { id:"harmonies", nome:"Harmonies", faixa:"Faixa média", preco:20, min:1, max:4, tempo:"30 min", banda:"curto", serve:["dupla","trio"], c1:"#4aa0a0", c2:"#1c4444", expansao:null, fala:"Componha habitats com peças coloridas. Calmo, elegante e premiado." },
+  { id:"tortuga", nome:"Tortuga 2199", faixa:"Faixa premium", preco:30, min:2, max:4, tempo:"90 min", banda:"medio", serve:["trio"], c1:"#2a8a9a", c2:"#10323a", expansao:null, fala:"Piratas espaciais roubando cargas uns dos outros. Temático e cheio de blefe." },
+  { id:"cores", nome:"Cores com Dicas", faixa:"Faixa leve", preco:10, min:3, max:10, tempo:"30 min", banda:"curto", serve:["turma"], c1:"#d98a3c", c2:"#5a3410", expansao:null, fala:"Party de adivinhar cores por dicas. Rende demais com a mesa cheia." },
+  { id:"mistureba", nome:"Mistureba Mágica", faixa:"Faixa leve", preco:10, min:2, max:4, tempo:"20 min", banda:"curto", serve:["trio"], c1:"#b04a9a", c2:"#40163a", expansao:null, fala:"Misture poções e teste a memória. Rápido e colorido, ótimo pra criançada." },
+  { id:"exploding", nome:"Exploding Kittens", faixa:"Faixa leve", preco:10, min:2, max:5, tempo:"20 min", banda:"curto", serve:["trio","turma"], c1:"#d8452e", c2:"#5e1608", expansao:null, fala:"Não puxe o gatinho que explode. Card game rápido, maldoso e viciante." },
+  { id:"explodingparty", nome:"Exploding Kittens: Para a Galera", faixa:"Faixa leve", preco:10, min:2, max:10, tempo:"20 min", banda:"curto", serve:["turma"], c1:"#e0662e", c2:"#5e1e08", expansao:null, fala:"A versão do Exploding Kittens para até 10 pessoas na mesa." },
+  { id:"alcatraz", nome:"Alcatraz", faixa:"Faixa leve", preco:10, min:2, max:5, tempo:"30 min", banda:"curto", serve:["trio","turma"], c1:"#3a6a9a", c2:"#14283a", expansao:null, fala:"Gatos presidiários tramando a fuga. Party nacional, divertido e traiçoeiro." },
+  { id:"segue", nome:"Segue o Fluxo", faixa:"Faixa leve", preco:10, min:4, max:8, tempo:"30 min", banda:"curto", serve:["turma"], c1:"#2a9db5", c2:"#0e3a45", expansao:null, fala:"Party de completar as frases sem travar. Melhor com a turma grande. É pra maiores." },
+  { id:"nao", nome:"Não Pode", faixa:"Faixa leve", preco:10, min:3, max:8, tempo:"20 min", banda:"curto", serve:["turma"], c1:"#c2352e", c2:"#4a0f0c", expansao:null, fala:"Jogo de festa em que quase tudo é proibido e alguém sempre escorrega. Rende risada." },
+  { id:"open", nome:"Open Cases", faixa:"Faixa leve", preco:10, min:2, max:6, tempo:"20 min", banda:"curto", serve:["trio","turma"], c1:"#6f8796", c2:"#25323b", expansao:null, fala:"Card game de investigação: descubra o culpado, a arma e o motivo antes dos outros. Rápido e cheio de rasteira." }
 ];
 
 /* ============================================================
@@ -1253,17 +1262,21 @@ const nJogadores=(mn,mx)=>mn===mx?`${mn} pessoas`:`${mn} a ${mx} pessoas`;
 
 /* Categorias por preço (tema xadrez). O "+" marca jogo que acompanha expansão.
    Rei fica reservado pros jogos pesados/caros que vierem (qualquer preço acima
-   de R$ 35 já cai em Rei automaticamente). */
-const CATEGORIAS={15:"Peão",25:"Torre",35:"Dama"};
+   de R$ 30 já cai em Rei automaticamente). */
+const CATEGORIAS={10:"Peão",20:"Torre",30:"Dama"};
 function categoria(j){ return (CATEGORIAS[j.preco]||"Rei")+(j.expansao?"+":""); }
 
 /* ============================================================
    FICHA DO JOGO
    ============================================================ */
-/* COMBO dos jogos de R$ 15: interruptor liga/desliga.
+/* COMBO dos jogos de R$ 10: interruptor liga/desliga.
    Está LIGADA. Para desligar, troque true por false nesta linha.
    O bloco continua pronto na ficha. */
 const PROMO_ATIVA=true;
+/* 3 DIAS: mais 2 dias pagando 50% da diária (3 dias = 1 diária + 50%).
+   Aparece em todos os jogos. Para desligar, troque true por false. */
+const ESTENDE_ATIVA=true;
+const precoBR=v=>Number.isInteger(v)?String(v):v.toFixed(2).replace(".",",");
 
 function abrirJogo(id){
   const j=JOGOS.find(x=>x.id===id);
@@ -1305,11 +1318,17 @@ function abrirJogo(id){
            </div>`}
       ${j.expansao?`<div class="expansao"><span class="ic">&#10003;</span><span>Acompanha a expansão <b>${j.expansao}</b>, já incluída no preço</span></div>`:""}
       <div class="valor"><b>R$ ${j.preco}</b><small>por dia</small></div>
-      ${(PROMO_ATIVA && j.preco===15 && !j.expansao)?`
+      ${(PROMO_ATIVA && j.preco===10 && !j.expansao)?`
         <div class="promo">
           <p class="promo-tit">&#9733; Combo</p>
-          <p>Levando junto <b>1 jogo acima de R$ 15</b>, este sai por <b>R$ 10</b>.</p>
-          <p>Levando junto <b>2 jogos acima de R$ 15</b>, este é <b>grátis</b>.</p>
+          <p>Levando junto <b>1 jogo de R$ 20 ou mais</b>, este sai por <b>R$ 5</b>.</p>
+          <p>Levando junto <b>2 jogos de R$ 20 ou mais</b>, este sai de <b>brinde</b>.</p>
+        </div>`:""}
+      ${ESTENDE_ATIVA?`
+        <div class="promo estende">
+          <p class="promo-tit">&#9201; Fique 3 dias</p>
+          <p>Quer ficar mais <b>2 dias</b>? Eles saem pela <b>metade do preço</b>.</p>
+          <p>3 dias com este jogo por <b>R$ ${precoBR(j.preco*1.5)}</b> (1 diária + 50%).</p>
         </div>`:""}
       <div class="acoes">
         ${livre
@@ -1405,10 +1424,12 @@ document.getElementById("in-pedido").addEventListener("keydown",e=>{
    DÚVIDAS
    ============================================================ */
 const DUVIDAS=[
+  ["Onde alugar board games em São João del-Rei?","Na Jojocas. Você escolhe no catálogo, pede pelo WhatsApp e retira na <b>Vila Belizário</b> ou na <b>Colônia</b>, ou combina a entrega."],
+  ["Vocês atendem Tiradentes?","Sim. A Jojocas leva board games para casas e pousadas em Tiradentes e na região."],
   ["Onde eu retiro o jogo?","Tenho dois pontos de coleta: <b>Vila Belizário</b> e <b>Colônia</b>. Você escolhe o mais perto e eu mando a localização exata pelo WhatsApp."],
   ["Vocês entregam em casa?","Sim, e busco também. Atendo São João del-Rei e região, e combinamos o valor pelo WhatsApp conforme a distância."],
-  ["Quanto tempo fico com o jogo?","Você escolhe. O aluguel é por dia, então é só combinar quantos dias quer ficar com ele."],
-  ["Posso ficar mais tempo?","Pode. Se ninguém estiver na fila daquele jogo, é só me avisar e a gente estende os dias."],
+  ["Quanto tempo fico com o jogo?","Você escolhe. O aluguel é por dia, e se quiser ficar <b>3 dias</b>, os 2 dias extras saem pela metade do preço: você paga 1 diária + 50%."],
+  ["Posso ficar mais tempo?","Pode. Se ninguém estiver na fila daquele jogo, é só me avisar e a gente estende. Ficando 3 dias, os 2 extras custam só 50% da diária."],
   ["Precisa pagar caução?","Não. Pix na hora da entrega e pronto."],
   ["E se acontecer algo com o jogo?","Jogo é feito pra usar, pode jogar à vontade. Qualquer custo por dano já fica previsto no contrato de aluguel, tudo combinado antes de você levar."],
   ["Nunca joguei nada disso.","Melhor ainda. Eu ensino na hora da entrega, ou mando um vídeo de cinco minutos."],
