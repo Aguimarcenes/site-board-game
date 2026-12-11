@@ -1332,10 +1332,10 @@ function abrirJogo(id){
         </div>`:""}
       <div class="acoes">
         ${livre
-          ? `<button class="btn ouro" data-zap="Oi! Quero alugar ${j.nome}${ehHoje?"":" para "+dataExt}.">Quero alugar</button>
-             <button class="btn fant" data-zap="Oi! Tenho uma dúvida sobre ${j.nome}.">Tirar dúvida no WhatsApp</button>`
+          ? `<button class="btn ouro" data-zap="Oi! Vim do site da Jojocas e quero alugar o jogo ${j.nome}${ehHoje?"":" para "+dataExt}.">Quero alugar</button>
+             <button class="btn fant" data-zap="Oi! Vim do site da Jojocas e tenho uma dúvida sobre o jogo ${j.nome}.">Tirar dúvida no WhatsApp</button>`
           : `<button class="btn ouro" data-fila="${j.nome}">Me avisa quando voltar</button>
-             <button class="btn fant" data-zap="Oi! Quero reservar ${j.nome} pra ${voltaData}.">Reservar pra ${voltaData.split(",")[0]}</button>`}
+             <button class="btn fant" data-zap="Oi! Vim do site da Jojocas e quero reservar o jogo ${j.nome} pra ${voltaData}.">Reservar pra ${voltaData.split(",")[0]}</button>`}
       </div>
       ${outros.length?`
         <div class="alternativas">
