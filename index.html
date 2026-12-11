@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aluguel de Board Games em São João del-Rei · Jojocas</title>
-<meta name="description" content="Aluguel de board games e jogos de tabuleiro em São João del-Rei, Tiradentes e região. Diárias a partir de R$ 10, com retirada ou entrega. Peça pelo WhatsApp.">
+<title>Aluguel de Jogos de Tabuleiro e Board Games em São João del-Rei · Jojocas</title>
+<meta name="description" content="Aluguel de jogos de tabuleiro e board games em São João del-Rei, Tiradentes e região. Diárias a partir de R$ 10, com retirada ou entrega. Peça pelo WhatsApp.">
 <link rel="canonical" href="https://jojocas.com.br/">
 <meta name="google-site-verification" content="H1ICQM565NrBPw9vL_Q3B8Srb-I6F_mndgw5galtpyM" />
 <!-- Meta Pixel Code -->
@@ -398,6 +398,8 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
   .caixinha p{font-size:13px;color:var(--tinta-2);line-height:1.6}
 
   /* ---------- EVENTOS ---------- */
+  .h2-estante{font-size:clamp(20px,4.5vw,26px)}
+  .lede-estante{font-size:14px;margin:4px 0 16px}
   .h2-pacotes{font-size:17px;margin-top:24px;color:var(--tinta)}
   .pacotes{display:flex;flex-direction:column;gap:11px;margin:12px 0 30px}
   @media(min-width:700px){.pacotes{flex-direction:row}}
@@ -480,7 +482,7 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
         <div class="nome">Jojocas</div>
         <hr class="filete">
         <div class="tagline">jogos</div>
-        <h1 class="sub">Aluguel de board games em São João del-Rei</h1>
+        <h1 class="sub">Aluguel de jogos de tabuleiro em São João del-Rei</h1>
         <p class="sub sub-2">Escolha e jogue.</p>
         <button class="entrar" id="bt-entrar">Ver os jogos</button>
         <div>
@@ -497,6 +499,8 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
   <!-- 2 · A PRATELEIRA -->
   <section class="tela" id="t-prateleira">
     <div class="wrap">
+      <h2 class="h2-estante">Board games modernos para a sua mesa</h2>
+      <p class="lede lede-estante">Everdell, Wingspan, Catan e muito mais, alugados por dia.</p>
       <div class="data-sel">
         <label for="in-data">Disponibilidade no dia</label>
         <input type="date" id="in-data" aria-label="Escolha a data">
@@ -535,7 +539,7 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
   <section class="tela" id="t-eventos">
     <div class="wrap">
       <p class="kicker">LEVO A MESA ATÉ VOCÊ</p>
-      <h2 style="margin-top:14px">Noite de board games na sua casa</h2>
+      <h2 style="margin-top:14px">Noite de jogos na sua casa</h2>
       <p class="lede" style="margin-top:10px;max-width:560px">
         Chego com o acervo, monto a mesa, ensino as regras e fico até o fim. Você só chama a galera.
         Atendo São João del-Rei e região.
@@ -1424,7 +1428,8 @@ document.getElementById("in-pedido").addEventListener("keydown",e=>{
    DÚVIDAS
    ============================================================ */
 const DUVIDAS=[
-  ["Onde alugar board games em São João del-Rei?","Na Jojocas. Você escolhe no catálogo, pede pelo WhatsApp e retira na <b>Vila Belizário</b> ou na <b>Colônia</b>, ou combina a entrega."],
+  ["Onde alugar jogos de tabuleiro em São João del-Rei?","Na Jojocas. Você escolhe no catálogo, pede pelo WhatsApp e retira na <b>Vila Belizário</b> ou na <b>Colônia</b>, ou combina a entrega."],
+  ["Vocês alugam board games modernos?","Sim. O catálogo tem board games modernos como <b>Everdell</b>, <b>Wingspan</b>, <b>Terraforming Mars</b> e <b>Catan</b>, além de jogos rápidos pra turma. Tudo por diária, a partir de R$ 10."],
   ["Vocês atendem Tiradentes?","Sim. A Jojocas leva board games para casas e pousadas em Tiradentes e na região."],
   ["Onde eu retiro o jogo?","Tenho dois pontos de coleta: <b>Vila Belizário</b> e <b>Colônia</b>. Você escolhe o mais perto e eu mando a localização exata pelo WhatsApp."],
   ["Vocês entregam em casa?","Sim, e busco também. Atendo São João del-Rei e região, e combinamos o valor pelo WhatsApp conforme a distância."],
