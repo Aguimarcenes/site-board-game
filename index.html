@@ -321,7 +321,7 @@ src="https://www.facebook.com/tr?id=1957170198303824&ev=PageView&noscript=1"
     color:var(--mostarda-2);margin-bottom:7px}
   .promo p{font-size:14px;color:var(--tinta);line-height:1.55;margin:0 0 4px}
   .promo p:last-child{margin:0}
-  /* oferta de 3 dias, em verde pra não se confundir com o combo */
+  /* oferta de 2 dias, em verde pra não se confundir com o combo */
   .promo.estende{background:var(--okbg);border-color:rgba(31,61,43,.35)}
   .promo.estende .promo-tit{color:var(--verde)}
   .promo b{font-weight:800;color:var(--verde)}
@@ -1277,7 +1277,7 @@ function categoria(j){ return (CATEGORIAS[j.preco]||"Rei")+(j.expansao?"+":""); 
    Está LIGADA. Para desligar, troque true por false nesta linha.
    O bloco continua pronto na ficha. */
 const PROMO_ATIVA=true;
-/* 3 DIAS: mais 2 dias pagando 50% da diária (3 dias = 1 diária + 50%).
+/* 2 DIAS: renovação de mais 1 dia pagando 50% da diária (2 dias = 1 diária + 50%).
    Aparece em todos os jogos. Para desligar, troque true por false. */
 const ESTENDE_ATIVA=true;
 const precoBR=v=>Number.isInteger(v)?String(v):v.toFixed(2).replace(".",",");
@@ -1330,9 +1330,9 @@ function abrirJogo(id){
         </div>`:""}
       ${ESTENDE_ATIVA?`
         <div class="promo estende">
-          <p class="promo-tit">&#9201; Fique 3 dias</p>
-          <p>Quer ficar mais <b>2 dias</b>? Os 2 dias saem pela <b>metade do preço de uma diária</b>.</p>
-          <p>3 dias com este jogo por <b>R$ ${precoBR(j.preco*1.5)}</b> (1 diária + 50%).</p>
+          <p class="promo-tit">&#9201; Fique 2 dias</p>
+          <p>Quer ficar mais <b>1 dia</b>? O dia extra sai pela <b>metade do preço da diária</b>.</p>
+          <p>2 dias com este jogo por <b>R$ ${precoBR(j.preco*1.5)}</b> (1 diária + 50%).</p>
         </div>`:""}
       <div class="acoes">
         ${livre
@@ -1433,8 +1433,8 @@ const DUVIDAS=[
   ["Vocês atendem Tiradentes?","Sim. A Jojocas leva board games para casas e pousadas em Tiradentes e na região."],
   ["Onde eu retiro o jogo?","Tenho dois pontos de coleta: <b>Vila Belizário</b> e <b>Colônia</b>. Você escolhe o mais perto e eu mando a localização exata pelo WhatsApp."],
   ["Vocês entregam em casa?","Sim, e busco também. Atendo São João del-Rei e região, e combinamos o valor pelo WhatsApp conforme a distância."],
-  ["Quanto tempo fico com o jogo?","Você escolhe. O aluguel é por dia, e se quiser ficar <b>3 dias</b>, os 2 dias extras saem pela metade do preço: você paga 1 diária + 50%."],
-  ["Posso ficar mais tempo?","Pode. Se ninguém estiver na fila daquele jogo, é só me avisar e a gente estende. Ficando 3 dias, os 2 extras custam só 50% da diária."],
+  ["Quanto tempo fico com o jogo?","Você escolhe. O aluguel é por dia, e se quiser renovar por <b>mais 1 dia</b>, o dia extra sai pela metade do preço: você paga 1 diária + 50%."],
+  ["Posso ficar mais tempo?","Pode. Se ninguém estiver na fila daquele jogo, é só me avisar e a gente estende. Renovando por mais 1 dia, ele custa só 50% da diária."],
   ["Precisa pagar caução?","Não. Pix na hora da entrega e pronto."],
   ["E se acontecer algo com o jogo?","Jogo é feito pra usar, pode jogar à vontade. Qualquer custo por dano já fica previsto no contrato de aluguel, tudo combinado antes de você levar."],
   ["Nunca joguei nada disso.","Melhor ainda. Eu ensino na hora da entrega, ou mando um vídeo de cinco minutos."],
